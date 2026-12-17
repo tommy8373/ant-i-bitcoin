@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ant-i-Bitcoin</title>
+<meta name="description" content="Live Bitcoin mood tracker starring Ant.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14101f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ant-i-Bitcoin">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14101f;--card:#211a33;--ink:#fff7ec;--dim:#b9aecb;--btc:#f7931a;--tsla:#e82127;--up:#ff5d73;--down:#4be3a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at top,#2c2050,var(--bg) 60%);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;padding:28px 16px 8px}
+h1{font:400 clamp(30px,6vw,52px)/1.05 Bungee,Rubik,sans-serif;margin:0;color:#ffe066;text-shadow:3px 3px 0 #ff5d73}
+header p{margin:8px auto 0;color:var(--dim);max-width:60ch}
+</style>
+<header>
+  <h1>Ant-i-Bitcoin</h1>
+  <p>Live mood tracking for Ant, Bitcoin's most committed doubter. Number go down, Ant go up.</p>
+</header>
+
+<style>
+main{display:grid;gap:20px;max-width:620px;margin:16px auto;padding:0 16px}
+.card{background:var(--card);border-radius:22px;padding:20px;position:relative;overflow:hidden;border:3px solid var(--c)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.name{font:400 22px Bungee,sans-serif;color:var(--c)}
+.price{font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.1}
+.chg{font-weight:800;font-size:20px;padding:2px 10px;border-radius:99px;background:#0003}
+.chg.u{color:var(--up)}.chg.d{color:var(--down)}
+.stage{position:relative;overflow:hidden;border-radius:16px;margin:12px 0 0}
+.face{display:block;width:100%;max-width:440px;margin:0 auto;overflow:visible}
+.top,.price,.cap,.meter,.ends,.src,details{position:relative;z-index:4}
+.face.happy{animation:bounce .5s ease-in-out infinite alternate}
+.face.wild{animation:wild 1.5s ease-in-out infinite}
+@keyframes wild{0%{transform:translate(0,0) rotate(0) scale(1,1)}14%{transform:translate(-17%,-15%) rotate(-14deg) scale(.94,1.08)}28%{transform:translate(-21%,0) rotate(-6deg) scale(1.12,.88)}50%{transform:translate(0,-20%) rotate(354deg) scale(.94,1.1)}70%{transform:translate(21%,0) rotate(366deg) scale(1.12,.88)}86%{transform:translate(15%,-13%) rotate(374deg)}100%{transform:translate(0,0) rotate(360deg) scale(1,1)}}
+.burst,.foam{transform-box:fill-box;transform-origin:center}
+.burst{animation:burst 1.2s ease-out infinite}
+@keyframes burst{0%{transform:scale(.1);opacity:1}70%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+.foam{animation:foam .9s ease-out infinite}
+@keyframes foam{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(40px,-70px) scale(1.6);opacity:0}}
+.card.party{animation:disco 1.2s steps(1) infinite}
+@keyframes disco{0%{background:#3d1a63;border-color:#ffd23f}25%{background:#63194f;border-color:#4be3a0}50%{background:#183f63;border-color:#ff5d73}75%{background:#5c3d10;border-color:#8fd3ff}}
+.shouts{position:absolute;inset:0;pointer-events:none;z-index:2}
+.shouts span{position:absolute;font:400 clamp(17px,3.4vw,26px)/1 Bungee,sans-serif;color:#ffe066;-webkit-text-stroke:1.5px #14101f;paint-order:stroke;white-space:nowrap;opacity:0;animation:pop 2.4s ease-out infinite}
+@keyframes pop{0%{transform:scale(.2) rotate(var(--r));opacity:0}12%{transform:scale(1.3) rotate(var(--r));opacity:1}60%{transform:scale(1) rotate(var(--r));opacity:1}100%{transform:scale(1) rotate(var(--r)) translateY(-24px);opacity:0}}
+.face.fury{animation:fury .07s linear infinite alternate}
+@keyframes fury{from{transform:translate(-7px,3px) rotate(-3deg) scale(1.04)}to{transform:translate(7px,-3px) rotate(3deg) scale(.97)}}
+.flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .25s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(.8) scaleX(1.05)}to{transform:scaleY(1.2) scaleX(.92)}}
+.flow{animation:flow .4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.fly{transform-box:fill-box;transform-origin:center;animation:fly 1s ease-out infinite}
+@keyframes fly{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),-60px) rotate(240deg);opacity:0}}
+.card.alarm{animation:alarm .45s steps(1) infinite}
+@keyframes alarm{0%{background:#5e0912;border-color:#ff2a2a}50%{background:#160204;border-color:#ffc2c2}}
+.shouts.mad span{color:#ff3b3b;-webkit-text-stroke:1.5px #000}
+.crack{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;z-index:3}
+.card.cracked .crack{display:block}
+.face.rage{animation:shake .1s linear infinite alternate}
+.twinkle,.steam,.spray,.pulse{transform-box:fill-box;transform-origin:center}
+.twinkle{animation:tw .6s ease-in-out infinite alternate}
+@keyframes tw{from{transform:scale(.7) rotate(-8deg)}to{transform:scale(1.15) rotate(8deg)}}
+.steam{animation:steam 1.1s ease-out infinite}
+@keyframes steam{from{transform:translate(0,0) scale(.5);opacity:.95}to{transform:translate(var(--dx),-55px) scale(1.8);opacity:0}}
+.spray{animation:spray .8s ease-out infinite}
+@keyframes spray{from{transform:translate(0,0)}to{transform:translate(var(--dx),40px);opacity:0}}
+.pulse{animation:tw .3s ease-in-out infinite alternate}
+.flash{animation:flash .9s steps(1) infinite}
+@keyframes flash{0%,60%{opacity:1}30%,80%{opacity:0}}
+.face.glum{animation:slump 3s ease-in-out infinite alternate}
+@keyframes bounce{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-18px) rotate(4deg)}}
+@keyframes shake{from{transform:translate(-3px,1px) rotate(-1.5deg)}to{transform:translate(3px,-1px) rotate(1.5deg)}}
+@keyframes slump{to{transform:translateY(6px) rotate(-3deg) scale(.97)}}
+.tear{animation:fall 1.4s linear infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:1}100%{transform:translateY(60px);opacity:0}}
+.rain{animation:rain .7s linear infinite}
+@keyframes rain{from{transform:translateY(-6px)}to{transform:translateY(14px);opacity:.2}}
+.cap{font-weight:600;font-size:18px;text-align:center;min-height:3.2em;margin:12px 0 14px;padding:12px 16px;border-radius:14px;background:#14101f;box-shadow:0 0 0 2px var(--c)}
+.meter{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#4a6cff,#6b6b8a 50%,#ffd23f)}
+.pin{position:absolute;top:-6px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--ink);border:4px solid var(--c);transition:left .8s cubic-bezier(.3,1.6,.5,1)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:6px}
+.src{font-size:13px;color:var(--dim);margin-top:10px}
+.conf{position:absolute;inset:0;pointer-events:none}
+.conf i{position:absolute;top:-12px;width:9px;height:14px;animation:drop linear infinite}
+@keyframes drop{to{transform:translateY(720px) rotate(720deg)}}
+details{margin-top:10px;font-size:14px;color:var(--dim)}
+summary{cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+</style>
+<main id="cards"></main>
+
+<style>
+.tools{max-width:620px;text-align:center;margin:8px auto 40px;padding:0 16px;color:var(--dim);font-size:14px}
+.tools .box{background:#ffffff0d;border-radius:16px;padding:16px;display:grid;gap:10px}
+.tools label{display:grid;grid-template-columns:9em 1fr;align-items:center;gap:10px}
+button,.file{font:600 15px Rubik,sans-serif;background:#ffe066;color:#14101f;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+button.ghost{background:#ffffff1a;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<section class="tools">
+  <p>Your mood follows Bitcoin's 24-hour change, updated every minute. Sorry in advance, Ant.</p>
+</section>
+
+<script>
+{
+const ASSETS = [
+  {id:"btc", name:"Bitcoin", c:"var(--btc)", dp:0,
+   caps:{
+    10:"+10%. Number go up. You're deleting every 'Bitcoin is dead' post you've ever made. Breathe, Ant.",
+    8:"+8%. Laser eyes everywhere. You're looking up cabins with no Wi-Fi.",
+    6:"+6%. The moon boys are screaming WAGMI. You're screaming into a pillow.",
+    4:"+4%. Someone just told you 'have fun staying poor'. You're googling 'tulip mania' for comfort.",
+    2:"+2%. Mildly green, mildly furious. You're muttering 'dead cat bounce' at the screen.",
+    0:"Crabbing sideways. You're refreshing the chart, waiting for the collapse you were promised.",
+    "-2":"-2%. A little red. 'Healthy correction,' you say, smirking into your coffee.",
+    "-4":"-4%. Paper hands folding. You're texting everyone who ever told you to buy the dip.",
+    "-6":"-6%. Capitulation candle. You're screenshotting the chart for the group chat.",
+    "-8":"-8%. Over-leveraged longs getting rekt. You're reading the liquidation feed like poetry.",
+    "-10":"-10%. BLOODBATH. Ant, you're bouncing off the walls. 'Told you so' has never felt this good."},
+   shouts:["TOLD YOU!","HAHAHA!","NGMI!","TO ZERO!","ANT WINS!","YESSSS!"],
+   rage:["NOOOO!","WHY?!","PONZI!","#@!%$&!","SCAM!","ANT NOOO!"]}
+];
+
+// Mood: +1 = euphoric (price falling), -1 = devastated (price rising). ±6% = max.
+const moodOf = p => Math.max(-1, Math.min(1, -p / 8));
+const fmt = (v, dp) => "$" + v.toLocaleString("en-US", {minimumFractionDigits:dp, maximumFractionDigits:dp});
+const $ = id => document.getElementById(id);
+const state = {};
+
+$("cards").innerHTML = ASSETS.map(a => `
+<article class="card" id="${a.id}" style="--c:${a.c}">
+  <div class="conf"></div><svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M70,30 L95,8 M70,30 L100,34 M70,30 L88,62 L100,70 M70,30 L52,6 M70,30 L40,44 L22,40 L0,52 M40,44 L34,70 L20,100 M70,30 L64,58 L72,100 M88,62 L84,84" stroke="#fff" stroke-width=".5" fill="none" opacity=".75"/></svg>
+  <div class="top"><span class="name">${a.name}</span><span class="chg">…</span></div>
+  <div class="price">Loading…</div>
+  <div class="stage"><svg class="face" viewBox="-60 -95 320 335" aria-hidden="true"></svg><div class="shouts"></div></div>
+  <p class="cap">Consulting the oracle…</p>
+  <div class="meter"><span class="pin" style="left:50%"></span></div>
+  <div class="ends"><span>Devastated</span><span>Neutral</span><span>Euphoric</span></div>
+  <div class="src"></div>
+  <details><summary>Test the mood</summary>
+    <label>Pretend 24h change: <b class="sv">0%</b><input type="range" class="sim" min="-10" max="10" step="0.5" value="0"></label>
+  </details>
+</article>`).join("");
+
+function face(m) {
+  const cl = v => Math.max(0, Math.min(1, v));
+  const h = Math.max(0, m), s = Math.max(0, -m), a = cl((s - 0.4) / 0.45), st = h > 0.45;
+  const lx = 70, rx = 130, ey = 76, eyeY = 102, my = 166, L = (p, q, t) => p + (q - p) * t;
+  const skin = `hsl(${18 - 16*a + 6*h} ${L(62 - 48*s, 78, a) + 18*h}% ${74 - 5*s - 8*a}%)`;
+  const ink = "#2a1608", w = cl((h - 0.68) / 0.27), r = cl((s - 0.72) / 0.25);
+  let back = "";
+  if (w > 0) {
+    back += `<g opacity="${w}"><g>${Array.from({length: 16}, (_, i) => { const t1 = i*Math.PI/8, t2 = t1 + Math.PI/16, R = 300;
+      return `<path d="M100,112 L${(100+R*Math.cos(t1)).toFixed(0)},${(112+R*Math.sin(t1)).toFixed(0)} L${(100+R*Math.cos(t2)).toFixed(0)},${(112+R*Math.sin(t2)).toFixed(0)}Z" fill="${i % 2 ? '#ffd23f' : '#ff8fd0'}" opacity=".4"/>`; }).join("")}<animateTransform attributeName="transform" type="rotate" from="0 100 112" to="360 100 112" dur="7s" repeatCount="indefinite"/></g></g>`;
+    back += [[-14,-34,0],[214,-20,.4],[-8,196,.8],[208,206,.2],[100,-80,.6]].map(([x,y,dl], i) => `<g class="burst" style="animation-delay:${dl}s">${Array.from({length: 12}, (_, k) => { const t = k*Math.PI/6; return `<path d="M${(x+8*Math.cos(t)).toFixed(1)},${(y+8*Math.sin(t)).toFixed(1)} L${(x+26*Math.cos(t)).toFixed(1)},${(y+26*Math.sin(t)).toFixed(1)}" stroke="hsl(${i*70 + k*12} 95% 62%)" stroke-width="4" stroke-linecap="round"/>`; }).join("")}</g>`).join("");
+    const arm = (sx, fx, fy, dir, dur, extra) => `<g><path d="M${sx},224 Q${sx - dir*34},140 ${fx},${fy}" stroke="${ink}" stroke-width="31" fill="none" stroke-linecap="round"/><path d="M${sx},224 Q${sx - dir*34},140 ${fx},${fy}" stroke="${skin}" stroke-width="24" fill="none" stroke-linecap="round"/>${extra}<circle cx="${fx}" cy="${fy - 6}" r="19" fill="${skin}" stroke="${ink}" stroke-width="4"/><path d="M${fx-11},${fy-15} h22 M${fx-12},${fy-6} h24 M${fx-10},${fy+3} h20" stroke="${ink}" stroke-width="2.5"/><animateTransform attributeName="transform" type="rotate" values="${-14*dir} ${sx} 224;${12*dir} ${sx} 224;${-14*dir} ${sx} 224" dur="${dur}s" repeatCount="indefinite"/></g>`;
+    const bubbly = h > 0.86 ? `<g transform="rotate(28 214 20) translate(214 20) scale(1.6) translate(-214 -20)"><rect x="205" y="-34" width="18" height="48" rx="6" fill="#1f6b3a" stroke="${ink}" stroke-width="3"/><rect x="209" y="-52" width="10" height="20" fill="#1f6b3a" stroke="${ink}" stroke-width="3"/><rect x="205" y="-16" width="18" height="13" fill="#ffe066" stroke="${ink}" stroke-width="2"/></g>`
+      + [0,.15,.3,.45,.6,.75].map(dl => `<circle class="foam" style="animation-delay:${dl}s" cx="250" cy="-78" r="${6 + (dl*10) % 5}" fill="#fff8d6" stroke="#e8d27a" stroke-width="1.5"/>`).join("") : "";
+    back += `<g opacity="${cl(w*2)}">` + arm(44, -14, 30, 1, .42, "") + arm(156, 214, 30, -1, .5, bubbly) + `</g>`;
+  }
+  if (r > 0) {
+    back += `<defs><linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff2a00"/><stop offset=".6" stop-color="#ff8a00"/><stop offset="1" stop-color="#ffe066"/></linearGradient></defs><g opacity="${r}">`
+      + Array.from({length: 18}, (_, i) => `<g transform="rotate(${i*20} 100 112)"><path class="flick" style="animation-delay:${(i % 5)*.06}s" d="M82,32 Q78,${-12 - (i%3)*16} 100,${-44 - (i%3)*20} Q122,${-12 - (i%3)*16} 118,32Z" fill="url(#fl)"/></g>`).join("") + `</g>`;
+    const rarm = (sx, hx, hy, d) => `<path d="M${sx},232 Q${sx - d*44},150 ${hx},${hy}" stroke="${ink}" stroke-width="29" fill="none" stroke-linecap="round"/><path d="M${sx},232 Q${sx - d*44},150 ${hx},${hy}" stroke="#4a6a8f" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+    back += `<g opacity="${cl(r*2)}">` + rarm(36, 14, 52, 1) + rarm(164, 186, 52, -1) + `</g>`;
+  }
+  // head, ears, hair
+  const tuft = a > 0.5
+    ? "M24,120 L14,104 L26,98 L12,84 L28,78 L20,62 L38,60 M176,120 L186,104 L174,98 L188,84 L172,78 L180,62 L162,60"
+    : "M24,118 Q18,82 36,56 M30,120 Q26,90 42,62 M176,118 Q182,82 164,56 M170,120 Q174,90 158,62";
+  const wisps = a > 0.5 ? "M86,20 l-6,-10 l6,-4 l-4,-10 M100,18 l4,-10 l-5,-5 l4,-12 M114,20 l6,-9 l-3,-6 l7,-8"
+                        : "M88,20 q-3,-10 2,-16 M100,18 q0,-10 6,-15 M112,20 q2,-9 8,-12";
+  let o = back + `<ellipse cx="20" cy="115" rx="12" ry="18" fill="${skin}" stroke="${ink}" stroke-width="4"/><ellipse cx="180" cy="115" rx="12" ry="18" fill="${skin}" stroke="${ink}" stroke-width="4"/>
+    <ellipse cx="100" cy="112" rx="80" ry="94" fill="${skin}" stroke="${ink}" stroke-width="5"/>
+    <path d="${tuft}" stroke="#7d7468" stroke-width="${a > 0.5 ? 6 : 9}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${wisps}" stroke="#7d7468" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M60,40 Q80,28 98,34" stroke="#fff" stroke-width="5" opacity=".45" fill="none" stroke-linecap="round"/>`;
+  if (r > 0) o += `<g opacity="${cl(r*2)}">` + [[20, 1], [180, -1]].map(([x, d]) => `<ellipse cx="${x}" cy="50" rx="20" ry="23" fill="${skin}" stroke="${ink}" stroke-width="4"/>${[0,1,2,3].map(k => `<path d="M${x + d*2},${36 + k*9} q${d*14},-3 ${d*19},4" stroke="${ink}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`).join("")}`
+    + [0,.3,.6].map(dl => `<path class="fly" style="--dx:${-d*34}px;animation-delay:${dl}s" d="M${x},24 q${-d*6},-8 0,-14 q${d*6},-6 0,-12" stroke="#7d7468" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("")).join("") + `</g>`;
+  // anger vein
+  if (a > 0.3) o += `<g stroke="#c0182b" stroke-width="4.5" fill="none" stroke-linecap="round" opacity="${a}" class="pulse"><path d="M132,36 q7,5 0,12 M152,36 q-7,5 0,12 M134,32 q8,6 16,0 M134,52 q8,-6 16,0"/></g>`;
+  // beard + moustache
+  o += `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e655c"/><stop offset="1" stop-color="#d4cec6"/></linearGradient></defs>
+    <path d="M26,112 Q24,176 58,200 Q100,228 142,200 Q176,176 174,112 Q168,140 150,150 Q132,144 120,150 Q100,140 80,150 Q68,144 50,150 Q32,140 26,112Z" fill="url(#bg)" stroke="#5a5048" stroke-width="2"/>
+    ${[[40,160],[52,180],[70,196],[100,206],[130,196],[148,180],[160,160],[60,168],[140,168],[85,190],[115,190]].map(([x,y]) => `<path d="M${x},${y} l2,6 M${x+5},${y-2} l-1,6" stroke="#4a423b" stroke-width="1.5"/>`).join("")}`;
+  // cheeks
+  if (h > 0.3) o += [lx - 10, rx + 10].map(x => `<ellipse cx="${x}" cy="132" rx="15" ry="9" fill="#ff6b8a" opacity="${0.2 + 0.5*h}"/>`).join("");
+  if (a > 0) o += [lx - 8, rx + 8].map(x => `<ellipse cx="${x}" cy="130" rx="18" ry="11" fill="#d1001f" opacity="${0.35*a}"/>`).join("");
+  // eyebrows: worried -> furious V; raised high when happy
+  const bIn = L(ey - 12*s, ey + 12, a) - 16*h - 14*w, bOut = L(ey + 7*s, ey - 14, a) - 12*h - 20*w;
+  o += [[lx, -1], [rx, 1]].map(([x, d]) => `<path d="M${x + d*20},${bOut} Q${x},${(bIn + bOut)/2 - 5 - 4*h} ${x - d*20},${bIn}" stroke="#3b2c22" stroke-width="${11 + 3*a}" fill="none" stroke-linecap="round"/>`).join("");
+  // eyes
+  const star = (x, y, r) => `<polygon class="twinkle" points="${Array.from({length: 10}, (_, i) => { const t = Math.PI / 5 * i - Math.PI / 2, q = i % 2 ? r * 0.45 : r; return `${(x + q*Math.cos(t)).toFixed(1)},${(y + q*Math.sin(t)).toFixed(1)}`; }).join(" ")}" fill="#ffd23f" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  o += [[lx, 1], [rx, -1]].map(([x, d]) => {
+    if (st) return `<g>${star(x, eyeY - 2, 15 + 8*h + 9*w)}${w > 0 ? `<animateTransform attributeName="transform" type="rotate" from="0 ${x} ${eyeY - 2}" to="${360*d} ${x} ${eyeY - 2}" dur="${1.6 - w}s" repeatCount="indefinite"/>` : ""}</g>`;
+    if (h > 0.3) return `<path d="M${x-12},${eyeY+3} Q${x},${eyeY-10} ${x+12},${eyeY+3}" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    const ir = 6.5 - 2.5*a - 2*r, lw = 16 + 5*r;
+    let e = `<ellipse cx="${x}" cy="${eyeY}" rx="${13 + 2*a + 5*r}" ry="${11 + 2*s + 5*r}" fill="${r > 0 ? '#ffdede' : a > 0 ? '#fff4f0' : '#fff'}" stroke="${ink}" stroke-width="2.5"/>`;
+    if (a > 0) e += `<path d="M${x-12-4*r},${eyeY-2} l7,1 l3,-3 M${x+12+4*r},${eyeY+3} l-7,0 l-2,4 M${x-10-3*r},${eyeY+6} l6,-2 l3,2 M${x+10+3*r},${eyeY-5} l-6,2 M${x-4},${eyeY+12+3*r} l2,-5" stroke="#e0283c" stroke-width="${1.3 + r}" fill="none" opacity="${a}"/>`;
+    e += `<circle cx="${x}" cy="${eyeY + 1}" r="${ir}" fill="#6f93ad" stroke="#2f4a5c" stroke-width="1.5"/><circle cx="${x}" cy="${eyeY + 1}" r="${ir*0.45}" fill="#111"/>`;
+    if (a > 0) { const yi = eyeY - 16 - 5*r + 13*a, yo = eyeY - 16 - 5*r + 3*a;
+      e += `<path d="M${x - lw*d},${eyeY-22-5*r} L${x + lw*d},${eyeY-22-5*r} L${x + lw*d},${yi} L${x - lw*d},${yo}Z" fill="${skin}"/><path d="M${x + lw*d},${yi} L${x - lw*d},${yo}" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>`; }
+    return e + `<path d="M${x-12},${eyeY+15} Q${x},${eyeY+22} ${x+12},${eyeY+15}" stroke="#b9765a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  }).join("");
+  // nose
+  o += `<path d="M95,96 Q91,120 84,130 Q84,146 100,146 Q116,146 116,130 Q109,120 105,96" fill="hsl(${10 - 10*a} ${70 - 50*s + 50*a}% ${68 - 6*a}%)" stroke="#8a4a32" stroke-width="3" stroke-linejoin="round"/><path d="M91,138 q4,3 7,1 M109,138 q-4,3 -7,1" stroke="#8a4a32" stroke-width="2" fill="none"/>`;
+  // moustache sits over the top lip
+  const mous = `<path d="M62,156 Q82,140 100,147 Q118,140 138,156 Q118,153 100,156 Q82,153 62,156Z" fill="#5d544b"/>`;
+  // mouth
+  if (r > 0.35) {
+    const W = 36 + 12*r, t = my - 14, b = my + 34 + 16*r;
+    o += `<path d="M${100-W},${t} Q100,${t-12} ${100+W},${t} Q${100+W*0.8},${b} 100,${b+4} Q${100-W*0.8},${b} ${100-W},${t}Z" fill="#3a0610" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="${b-12}" rx="${W*0.42}" ry="10" fill="#d94f6a"/>
+      <path d="M${100-W+6},${t+1} Q100,${t-8} ${100+W-6},${t+1} L${100+W-10},${t+11} Q100,${t+2} ${100-W+10},${t+11}Z" fill="#fff" stroke="${ink}" stroke-width="2"/>
+      <path d="M${100-W*0.6},${b-4} Q100,${b-12} ${100+W*0.6},${b-4} L${100+W*0.5},${b+1} Q100,${b+3} ${100-W*0.5},${b+1}Z" fill="#fff" stroke="${ink}" stroke-width="2"/>
+      <path d="M100,${t+3} q-5,9 0,15 q5,-6 0,-15" fill="#ff7a90"/>` + mous
+      + [[-1,0],[1,.2],[-1,.4],[1,.6]].map(([d, dl]) => `<circle class="spray" style="--dx:${d*55}px;animation-delay:${dl}s" cx="${100 + d*W*0.8}" cy="${t+14}" r="3.5" fill="#eef9ff" stroke="#8bb" stroke-width="1"/>`).join("");
+  } else if (a > 0.25) {
+    const W = 26 + 10*a, t = my - 6, b = my + 14 + 8*a;
+    o += `<path d="M${100-W},${t+6} Q100,${t-10} ${100+W},${t+6} L${100+W-6},${b} Q100,${b-6} ${100-W+6},${b}Z" fill="#fff" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M${100-W+3},${(t+b)/2+2} Q100,${(t+b)/2-4} ${100+W-3},${(t+b)/2+2}" stroke="${ink}" stroke-width="2.5" fill="none"/>
+      ${[-2,-1,0,1,2].map(i => `<path d="M${100 + i*W*0.36},${t-2+Math.abs(i)*2} L${100 + i*W*0.36},${b-2}" stroke="${ink}" stroke-width="2"/>`).join("")}` + mous;
+  } else if (st) {
+    const W = 30 + 8*h + 14*w, d = my + 30 + 14*h + 16*w;
+    o += `<path d="M${100-W},${my-4} Q100,${my+2} ${100+W},${my-4} Q${100+W-2},${d} 100,${d} Q${100-W+2},${d} ${100-W},${my-4}Z" fill="#5a1020" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M${100-W+5},${my} Q100,${my+6} ${100+W-5},${my} L${100+W-8},${my+8} Q100,${my+13} ${100-W+8},${my+8}Z" fill="#fff"/>
+      <ellipse cx="100" cy="${d - 10}" rx="${W*0.5}" ry="10" fill="#ff7a90">${w > 0 ? `<animate attributeName="ry" values="8;15;8" dur=".3s" repeatCount="indefinite"/>` : ""}</ellipse>` + mous;
+  } else {
+    const c = m * 22, w = 22 + 12*h;
+    o += mous + `<path d="M${100-w},${my} Q100,${my + c*0.5} ${100+w},${my} Q100,${my + c*1.9 + (h>0.3?6:0)} ${100-w},${my}Z" fill="${h > 0.3 ? '#5a1020' : 'none'}" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>`
+      + (h > 0.3 ? `<path d="M${100-w*0.7},${my+3} L${100+w*0.7},${my+3}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>` : "");
+  }
+  // tears
+  if (s > 0.15 && a < 0.6) o += [lx, rx].map((x, i) => [0, 0.7].slice(0, s > 0.5 ? 2 : 1).map(dl =>
+    `<path class="tear" style="animation-delay:${dl + i*0.3}s" d="M${x},${eyeY+10} q-6,12 0,16 q6,-4 0,-16z" fill="#6ec3ff" stroke="#2b7fc4" stroke-width="1.5"/>`).join("")).join("");
+  if (a > 0) o += [[lx, -1], [rx, 1]].map(([x, d]) =>
+    `<path d="M${x + 6*d},${eyeY+12} Q${x + 18*d},${eyeY+50} ${x + 12*d},${eyeY+100}" stroke="#6ec3ff" stroke-width="${5 + 7*a}" fill="none" stroke-linecap="round" opacity=".85"/>`
+    + [0, .25, .5].map(dl => `<circle class="spray" style="--dx:${d*(30 + 30*dl)}px;animation-delay:${dl}s" cx="${x + 14*d}" cy="${eyeY+4}" r="4" fill="#6ec3ff"/>`).join("")).join("");
+  if (r > 0) o += [[lx, -1], [rx, 1]].map(([x, d]) => `<path class="flow" d="M${x + 12*d},${eyeY + 2} Q${x + 75*d},${eyeY - 30} ${x + 135*d},${eyeY + 100}" stroke="#6ec3ff" stroke-width="${8 + 9*r}" fill="none" stroke-linecap="round" stroke-dasharray="16 6" opacity="${0.5 + 0.45*r}"/>`).join("");
+  if (h > 0.7) o += [[lx, -1], [rx, 1]].map(([x, d]) => [0, .4].map(dl =>
+    `<circle class="spray" style="--dx:${d*35}px;animation-delay:${dl}s" cx="${x + 18*d}" cy="${eyeY}" r="3.5" fill="#6ec3ff"/>`).join("")).join("");
+  // steam from the ears
+  if (a > 0.3) o += [[14, -1], [186, 1]].map(([x, d]) => [0, .35, .7].map(dl =>
+    `<circle class="steam" style="--dx:${d*22}px;animation-delay:${dl}s" cx="${x + 6*d}" cy="104" r="${9 + 9*r}" fill="#f2f2f2" opacity=".9"/>`).join("")).join("");
+  // weather and party gear
+  if (s > 0.4) o += `<g opacity="${0.4 + 0.6*s}"><path d="M40,-8 a22,22 0 0 1 30,-22 a30,30 0 0 1 56,-4 a22,22 0 0 1 36,26 z" fill="${a > 0.5 ? '#4f5266' : '#7b7f95'}"/>${[55,80,105,130,150].map((x,i) => `<path class="rain" style="animation-delay:${i*.13}s" d="M${x},0 l-5,14" stroke="#6ec3ff" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`
+    + (a > 0.5 ? `<polygon class="flash" points="118,-6 104,18 114,18 100,44 126,12 115,12 124,-6" fill="#ffe066" stroke="${ink}" stroke-width="2"/>` : "")
+    + (r > 0.4 ? `<polygon class="flash" style="animation-delay:.45s" points="62,-8 50,14 58,14 40,46 70,8 61,8 70,-8" fill="#ffe066" stroke="${ink}" stroke-width="2"/><polygon class="flash" style="animation-delay:.2s" points="150,-10 140,10 148,10 136,34 160,4 152,4 158,-10" fill="#fff" stroke="${ink}" stroke-width="2"/>` : "");
+  if (h > 0.4) o += `<g transform="rotate(-14 100 20)"><path d="M70,28 L100,-42 L130,28Z" fill="#ffe066" stroke="${ink}" stroke-width="4"/><path d="M80,6 L120,6 M88,-14 L112,-14" stroke="#ff5d73" stroke-width="7"/><circle cx="100" cy="-44" r="9" fill="#4be3a0"/></g>`;
+  if (h > 0.5) o += [[-6,40],[206,30],[-10,150],[210,160],[30,-20],[170,-24]].map(([x,y], i) =>
+    `<path class="twinkle" style="animation-delay:${i*.2}s" d="M${x},${y-12} Q${x+2},${y-2} ${x+12},${y} Q${x+2},${y+2} ${x},${y+12} Q${x-2},${y+2} ${x-12},${y} Q${x-2},${y-2} ${x},${y-12}Z" fill="#ffe066"/>`).join("");
+  return o;
+}
+
+function render(a) {
+  const st = state[a.id], el = $(a.id);
+  if (!st) return;
+  const pct = st.sim ?? st.pct, m = moodOf(pct);
+  el.querySelector(".face").innerHTML = face(m);
+  el.querySelector(".face").setAttribute("class", "face" + (m > 0.72 ? " wild" : m > 0.4 ? " happy" : m < -0.85 ? " fury" : m < -0.65 ? " rage" : m < -0.3 ? " glum" : ""));
+  const lvl = Math.max(-10, Math.min(10, Math.round(pct / 2) * 2)) || 0;
+  el.querySelector(".cap").textContent = a.caps[lvl];
+  el.querySelector(".pin").style.left = ((m + 1) * 50) + "%";
+  const ch = el.querySelector(".chg");
+  ch.textContent = (pct > 0 ? "+" : "") + pct.toFixed(2) + "% 24h" + (st.sim != null ? " (test)" : "");
+  ch.className = "chg " + (pct >= 0 ? "u" : "d");
+  if (st.price) el.querySelector(".price").textContent = fmt(st.price, a.dp);
+  el.classList.toggle("party", m > 0.8);
+  el.classList.toggle("alarm", m < -0.8);
+  el.classList.toggle("cracked", m < -0.95);
+  const sh = el.querySelector(".shouts"), wild = m > 0.72 ? "joy" : m < -0.72 ? "mad" : "";
+  if (sh.dataset.on !== wild) { sh.dataset.on = wild; sh.className = "shouts " + wild; sh.innerHTML = wild ? a[wild == "joy" ? "shouts" : "rage"].map((t, i) => `<span style="left:${[4,58,8,62,30,40][i]}%;top:${[22,18,62,58,40,78][i]}%;--r:${[-12,10,8,-9,-4,6][i]}deg;animation-delay:${i*0.4}s">${t}</span>`).join("") : ""; }
+  const conf = el.querySelector(".conf");
+  const want = m > 0.85 ? 60 : m > 0.6 ? 26 : 0;
+  if (conf.children.length !== want) conf.innerHTML = Array.from({length: want}, () =>
+    `<i style="left:${Math.random()*100}%;background:hsl(${Math.random()*360} 90% 60%);animation-duration:${2 + Math.random()*2.5}s;animation-delay:${-Math.random()*4}s"></i>`).join("");
+}
+
+const j = u => fetch(u, {cache: "no-store"}).then(r => { if (!r.ok) throw r.status; return r.json(); });
+const SOURCES = {
+  btc: [
+    async () => { const d = await j("https://api.exchange.coinbase.com/products/BTC-USD/stats"); return {price: +d.last, pct: (d.last / d.open - 1) * 100, src: "Coinbase"}; },
+    async () => { const d = (await j("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true")).bitcoin; return {price: d.usd, pct: d.usd_24h_change, src: "CoinGecko"}; }]
+
+};
+
+async function refresh(a) {
+  for (const f of SOURCES[a.id]) {
+    try {
+      const r = await f();
+      if (!isFinite(r.price) || !isFinite(r.pct)) continue;
+      state[a.id] = {...state[a.id], ...r};
+      $(a.id).querySelector(".src").textContent = `Source: ${r.src} · updated ${new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})}`;
+      render(a); return;
+    } catch (e) {}
+  }
+  $(a.id).querySelector(".src").textContent = "Couldn't reach the price feeds. Check the internet connection; it retries every minute.";
+  if (!state[a.id]) { state[a.id] = {pct: 0}; render(a); $(a.id).querySelector(".price").textContent = "—"; }
+}
+
+ASSETS.forEach(a => {
+  const el = $(a.id), sim = el.querySelector(".sim"), sv = el.querySelector(".sv");
+  sim.addEventListener("input", () => { state[a.id] = state[a.id] || {pct: 0}; state[a.id].sim = +sim.value; sv.textContent = (sim.value > 0 ? "+" : "") + sim.value + "%"; render(a); });
+  el.querySelector("details").addEventListener("toggle", e => { if (!e.target.open && state[a.id]) { state[a.id].sim = null; sim.value = 0; sv.textContent = "0%"; render(a); } });
+  refresh(a); setInterval(() => refresh(a), 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(a); });
+});
+
+}
+</script>
+</body>
+</html>
